@@ -1,75 +1,63 @@
-# React + TypeScript + Vite
+# Merchant Operations Platform — منصة عمليات المتجر
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Arabic-first (RTL) merchant operations dashboard built with React, TypeScript
+and Tailwind CSS. Phase 1 is a front-end proof: a typed mock data layer that
+simulates a real API, so the UI can be built and tested before any backend
+exists.
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Vite + React 19 + TypeScript (strict)
+- React Router (`react-router`)
+- Tailwind CSS v4 (`@tailwindcss/vite`)
 
-## React Compiler
+## Run locally
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Requires Node.js 20+.
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+git clone https://github.com/abuoismal/merchant-operations-platform.git
+cd merchant-operations-platform
+npm ci
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Open http://localhost:5173 — the overview page loads seeded store data
+through the mock API.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Other scripts:
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm run build   # type-check + production build
+npm run lint    # ESLint
+npm run preview # preview the production build
 ```
+
+## What exists today (Phase 1, in progress)
+
+- Typed domain model (`src/types/order.ts`): orders, order items, products,
+  and an `OrderStatus` union with Arabic labels.
+- Seeded Saudi store data (`src/data/seed.ts`): 24 orders and 12 products
+  priced in SAR, including low-stock items.
+- Mock API service (`src/services/ordersApi.ts`): async `fetchOrders`,
+  `fetchProducts`, and `updateOrderStatus` with simulated latency, injectable
+  failure for error-state testing, and order-status overrides persisted in
+  `localStorage`.
+- `useOrders` hook exposing data, loading, and error state plus reload and
+  status-change actions.
+- Overview page with loading / error / empty / data states, order and product
+  counts, and low-stock alerts.
+- Routing shell: `/` overview, `/orders/:id` placeholder, catch-all 404.
+
+Not yet built: sales KPIs, orders table with search/filter/sort, order
+details with status updates, automated tests, and deployment. There is no
+backend, login, database, or payments in this phase.
+
+## Roadmap
+
+1. **Phase 1 — React proof (current):** overview KPIs, orders table, order
+   details + status updates, tests, live deployment.
+2. **Phase 2 — Full stack:** Next.js, authentication with Owner/Staff roles,
+   PostgreSQL, orders/products/customers management, seeded demo account.
+3. **Phase 3 — Hardening:** broader tests, CI, audit log, CSV import/export,
+   Arabic RTL + English.
